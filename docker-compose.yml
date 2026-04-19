@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres
+    container_name: expense-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: expenses
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pass
+    volumes:
+      - expense-data:/var/lib/postgresql
+
+volumes:
+  expense-data:
